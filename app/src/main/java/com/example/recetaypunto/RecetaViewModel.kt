@@ -16,16 +16,6 @@ class RecetaViewModel : ViewModel() {
         uiState = uiState.copy(listaRecetas = RecetaRepository.getRecetas())
     }
 
-    // ---------- Navegación entre lista y detalle ----------
-
-    fun onRecetaClick(receta: Receta) {
-        uiState = uiState.copy(recetaSeleccionadaId = receta.id)
-    }
-
-    fun onVolverALista() {
-        uiState = uiState.copy(recetaSeleccionadaId = null)
-    }
-
     // ---------- Alta ----------
 
     fun onAgregarClick() {
@@ -116,7 +106,6 @@ class RecetaViewModel : ViewModel() {
         uiState = uiState.copy(
             listaRecetas = RecetaRepository.getRecetas(),
             recetaABorrar = null,
-            recetaSeleccionadaId = null,
             mensaje = "Receta '${objetivo.nombre}' borrada"
         )
     }
