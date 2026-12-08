@@ -25,6 +25,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -41,19 +42,22 @@ import coil.compose.AsyncImage
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaPrincipal(
+    onCerrarSesion:() -> Unit,
     recetas: List<Receta>,
     snackbarHostState: SnackbarHostState,
     onRecetaClick: (Receta) -> Unit,
     onAddClick: () -> Unit
 ) {
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Mis recetas") }) },
-        floatingActionButton = {
-            FloatingActionButton(onClick = onAddClick) {
-                Icon(Icons.Default.Add, contentDescription = "Añadir receta")
-            }
+
+        topBar = {
+            TopAppBar(
+                title = {Text("RecetaYPunto")},
+                actions = { TextButton(onClick = onCerrarSesion){"Cerrar sesion"} }
+            )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
+
     ) { paddingValues ->
         if (recetas.isEmpty()) {
             Box(
