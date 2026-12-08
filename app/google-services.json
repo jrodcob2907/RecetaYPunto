@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "886796563410",
+    "project_id": "recetaypunto-47952",
+    "storage_bucket": "recetaypunto-47952.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:886796563410:android:af83098486b3f6ffa74e0b",
+        "android_client_info": {
+          "package_name": "com.example.recetaypunto"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwtG_ixLIFhxFoRgmlI13vln9aqFIcr7A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
