@@ -115,4 +115,5 @@ class RecetaViewModel : ViewModel() {
     fun onMensajeMostrado() {
         uiState = uiState.copy(mensaje = null)
     }
+
 }

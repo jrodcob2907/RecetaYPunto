@@ -21,21 +21,32 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.recetaypunto.data.Usuario
-
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 // Área de recetas comunes: se rellenará en la Versión 1.5
+
 @Composable
-fun PantallaExplorar(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        contentAlignment = Alignment.Center
+fun PantallaComunes(
+    recetas: List<Receta>,
+    onRecetaClick: (Receta) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 16.dp)
     ) {
-        Text(
-            text = "Aquí aparecerán las recetas comunes a todos los usuarios.",
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.bodyLarge
-        )
+        item {
+            Text(
+                text = "Recetas comunes para todos los usuarios · solo consulta",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            )
+        }
+        items(recetas, key = { it.id }) { receta ->
+            RecetaCard(receta = receta, comun = true, onClick = { onRecetaClick(receta) })
+        }
     }
 }
 

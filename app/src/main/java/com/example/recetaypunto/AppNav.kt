@@ -167,14 +167,18 @@ fun AppNav(
 
         composable(Rutas.EXPLORAR) {
             ScaffoldPrincipal(
-                titulo = "Explorar",
+                titulo = "Recetas comunes",
                 rutaActual = Rutas.EXPLORAR,
                 usuario = repo.usuarioActual,
                 snackbarHostState = snackbarHostState,
                 onNavegar = navegarA,
                 onCerrarSesion = cerrarSesion
             ) { padding ->
-                PantallaExplorar(modifier = Modifier.padding(padding))
+                PantallaComunes(
+                    recetas = RecetaComunRepository.getRecetas(),
+                    onRecetaClick = { receta -> nav.navigate(Rutas.detalleComun(receta.id)) },
+                    modifier = Modifier.padding(padding)
+                )
             }
         }
 
@@ -216,7 +220,25 @@ fun AppNav(
                 LaunchedEffect(Unit) { nav.popBackStack() }
             }
         }
+        composable(
+            route = Rutas.DETALLE_COMUN,
+            arguments = listOf(navArgument("id") { type = NavType.StringType })
+        ) { entrada ->
+            val id = entrada.arguments?.getString("id").orEmpty()
+            val receta = RecetaComunRepository.getRecetaById(id)
+
+            if (receta != null) {
+                PantallaDetalle(
+                    receta = receta,
+                    snackbarHostState = snackbarHostState,
+                    onVolver = { nav.popBackStack() }
+                )
+            } else {
+                LaunchedEffect(Unit) { nav.popBackStack() }
+            }
+        }
     }
+
 
     // Diálogos: se dibujan encima de la pantalla visible
     uiState.recetaABorrar?.let { recetaABorrar ->

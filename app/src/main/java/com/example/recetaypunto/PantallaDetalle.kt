@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+
 // AsyncImage: pulsa Alt + Intro sobre AsyncImage para importarlo (librería Coil)
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,8 +44,8 @@ fun PantallaDetalle(
     receta: Receta,
     snackbarHostState: SnackbarHostState,
     onVolver: () -> Unit,
-    onEditar: () -> Unit,
-    onBorrar: () -> Unit
+    onEditar: (() -> Unit)? = null,
+    onBorrar: (() -> Unit)? = null
 ) {
     Scaffold(
         topBar = {
@@ -89,28 +91,37 @@ fun PantallaDetalle(
             Text("Preparación", style = MaterialTheme.typography.titleMedium)
             Text(receta.descripcion)
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
-            ) {
-                OutlinedButton(onClick = onEditar) {
-                    Icon(Icons.Default.Edit, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Editar")
-                }
-                Button(
-                    onClick = onBorrar,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
+            if (onEditar != null && onBorrar != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
                 ) {
-                    Icon(Icons.Default.Delete, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Eliminar")
+                    OutlinedButton(onClick = onEditar) {
+                        Icon(Icons.Default.Edit, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Editar")
+                    }
+                    Button(
+                        onClick = onBorrar,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.error,
+                            contentColor = MaterialTheme.colorScheme.onError
+                        )
+                    ) {
+                        Icon(Icons.Default.Delete, contentDescription = null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Eliminar")
+                    }
                 }
+            } else {
+                Text(
+                    text = "Receta común · solo consulta",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.padding(top = 16.dp)
+                )
             }
         }
     }

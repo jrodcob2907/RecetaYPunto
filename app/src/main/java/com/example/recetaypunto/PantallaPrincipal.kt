@@ -57,12 +57,17 @@ fun PantallaPrincipal(
 @Composable
 fun RecetaCard(
     receta: Receta,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    comun: Boolean = false
 ) {
     ElevatedCard(
         onClick = onClick,
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp),
         shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = if (comun) MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLow
+        ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -85,6 +90,14 @@ fun RecetaCard(
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
+                if (comun) {
+                    Text(
+                        text = "RECETA COMÚN",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                }
                 Text(
                     text = receta.nombre,
                     style = MaterialTheme.typography.titleMedium,
